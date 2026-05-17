@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手势控制设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      width: 300px;
+      padding: 16px;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #1a73e8;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: #1a73e8;
+    }
+
+    .toggle-switch input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+
+    .gestures-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #666;
+    }
+
+    .gesture-list {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .gesture-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .gesture-item:last-child {
+      border-bottom: none;
+    }
+
+    .gesture-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e8f0fe;
+      border-radius: 8px;
+      margin-right: 12px;
+      font-size: 16px;
+    }
+
+    .gesture-info {
+      flex: 1;
+    }
+
+    .gesture-path {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .gesture-action {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .hint {
+      margin-top: 16px;
+      padding: 12px;
+      background: #fff8e1;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .hint-title {
+      font-weight: 500;
+      color: #f57c00;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>手势控制</h1>
+
+  <div class="toggle-container">
+    <span class="toggle-label">启用手势</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <div class="gestures-title">手势列表</div>
+  <div class="gesture-list" id="gestureList"></div>
+
+  <div class="hint">
+    <div class="hint-title">使用提示</div>
+    <div>使用触控板双指滑动来触发手势。</div>
+    <div style="margin-top: 8px; color: #e65100;">⚠️ 新建标签页 chrome://new-tab-page/ 无法使用手势。</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

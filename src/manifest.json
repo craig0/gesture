@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Gesture Tab Control",
+  "version": "1.0",
+  "description": "通过鼠标手势快速控制浏览器标签页",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}
